@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mapperDefinition name="WALMART_850_Outbound"
+                  version="5.0"
+                  xmlns="http://www.tibco.com/bw/mapper">
+
+    <namespace prefix="ff" uri="http://company.com/schema/flatfile"/>
+    <namespace prefix="edi" uri="http://company.com/schema/x12/850/walmart"/>
+
+    <inputBindings>
+        <input name="FlatFileInput"
+               schema="FlatFile_PO.xsd"
+               root="ff:PurchaseOrder"/>
+    </inputBindings>
+
+    <outputBindings>
+        <output name="EDI850"
+                schema="X12_850_Walmart.xsd"
+                root="edi:X12_850"/>
+    </outputBindings>
+
+    <mappings>
+
+        <!-- ST -->
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:ST/edi:ST01"/></target>
+            <expression><constant value="850"/></expression>
+        </mapping>
+
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:ST/edi:ST02"/></target>
+            <expression>
+                <functionCall name="format-number">
+                    <arg><functionCall name="position"/></arg>
+                    <arg><constant value="'0001'"/></arg>
+                </functionCall>
+            </expression>
+        </mapping>
+
+        <!-- BEG -->
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:BEG/edi:BEG01"/></target>
+            <expression><constant value="00"/></expression>
+        </mapping>
+
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:BEG/edi:BEG02"/></target>
+            <expression>
+                <xpath>/ff:PurchaseOrder/ff:HDR/ff:OrderType</xpath>
+            </expression>
+        </mapping>
+
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:BEG/edi:BEG03"/></target>
+            <expression>
+                <xpath>/ff:PurchaseOrder/ff:HDR/ff:PONumber</xpath>
+            </expression>
+        </mapping>
+
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:BEG/edi:BEG05"/></target>
+            <expression>
+                <functionCall name="substring">
+                    <arg><xpath>/ff:PurchaseOrder/ff:HDR/ff:OrderDate</xpath></arg>
+                    <arg><constant value="1"/></arg>
+                    <arg><constant value="8"/></arg>
+                </functionCall>
+            </expression>
+        </mapping>
+
+        <!-- PO1 Loop -->
+        <repeat select="/ff:PurchaseOrder/ff:DTL"
+                target="/edi:X12_850/edi:PO1Loop">
+
+            <mapping>
+                <target>xpath="edi:PO1/edi:PO101"/></target>
+                <expression><xpath>ff:LineNumber</xpath></expression>
+            </mapping>
+
+            <mapping>
+                <target>xpath="edi:PO1/edi:PO102"/></target>
+                <expression><xpath>ff:Quantity</xpath></expression>
+            </mapping>
+
+        </repeat>
+
+        <!-- CTT -->
+        <mapping>
+            <target>xpath="/edi:X12_850/edi:CTT/edi:CTT01"/></target>
+            <expression>
+                <functionCall name="count">
+                    <arg><xpath>/ff:PurchaseOrder/ff:DTL</xpath></arg>
+                </functionCall>
+            </expression>
+        </mapping>
+
+    </mappings>
+
+</mapperDefinition>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="X12_850_004010">
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="ST">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ST01" type="xs:string"/>
+              <xs:element name="ST02" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="BEG">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BEG01" type="xs:string"/>
+              <xs:element name="BEG02" type="xs:string"/>
+              <xs:element name="BEG03" type="xs:string"/>
+              <xs:element name="BEG05" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="PO1_LOOP" minOccurs="1" maxOccurs="100000">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PO1"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="CTT"/>
+
+        <xs:element name="SE"/>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

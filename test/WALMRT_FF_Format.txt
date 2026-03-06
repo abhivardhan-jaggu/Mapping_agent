@@ -1,0 +1,4 @@
+HDR|PONumber|PODate|VendorNumber|Dept|Currency|ShipDate|Carrier
+LIN|LineNo|UPC|Qty|UOM|UnitPrice|Description
+SAC|LineNo|ChargeCode|Amount
+END|TotalLines
